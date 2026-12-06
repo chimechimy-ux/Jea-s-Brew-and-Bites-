@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Jea's Brew &amp; Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f1e8; --card:#fffdfa; --ink:#2b1d14; --muted:#7a6656;
+      --brown:#6f4e37; --dark:#3b2417; --line:#e6d5c3; --accent:#c8a27a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:'Lato',Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45}
+    h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif; font-weight:600; margin:0}
+
+    /* top bar */
+    .top{background:var(--dark); color:#f7efe4; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 24px; position:sticky; top:0; z-index:10}
+    .brand{font-family:'Bodoni Moda',Georgia,serif; font-size:20px; color:#f7efe4; text-decoration:none}
+    .top-links{display:flex; align-items:center; gap:10px}
+    .top a.link{color:#f7efe4; text-decoration:none; font-size:14px; padding:8px 12px}
+    .top a.link:hover{color:var(--accent)}
+    .btn-logout{background:transparent; color:#f7efe4; border:1px solid var(--accent); border-radius:999px; padding:8px 16px; font-family:inherit; cursor:pointer}
+    .btn-logout:hover{background:var(--accent); color:var(--dark)}
+
+    .wrap{max-width:820px; margin:0 auto; padding:24px 16px 70px}
+
+    /* welcome banner */
+    .hero{
+      background:linear-gradient(rgba(43,29,20,.78), rgba(43,29,20,.85)), radial-gradient(circle at 20% 20%, #8b6445 0, #3b2417 70%);
+      color:#fff; border-radius:20px; padding:30px 28px; margin-bottom:26px;
+      display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .hero small{letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-size:12px}
+    .hero h1{font-size:32px; margin-top:6px}
+    .hero p{margin:6px 0 0; color:#eadbc8}
+    .btn{display:inline-block; border:none; border-radius:12px; padding:13px 22px; font-size:15px; font-weight:700; font-family:inherit; text-decoration:none; cursor:pointer}
+    .btn-light{background:#fff; color:var(--dark)}
+    .btn-light:hover{background:var(--accent)}
+    .btn-brown{background:var(--brown); color:#fff}
+    .btn-brown:hover{background:var(--dark)}
+
+    .section-title{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px}
+    .section-title h2{font-size:24px}
+    .section-title span{color:var(--muted); font-size:14px}
+
+    /* order card */
+    .order{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px}
+    .o-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap}
+    .o-head h3{font-size:19px}
+    .o-sub{font-size:13px; color:var(--muted)}
+    .badge{padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.04em}
+    .b-Pending{background:#fdf0d5; color:#8a5a0b}
+    .b-Preparing{background:#dbeafe; color:#1e4e8c}
+    .b-Ready{background:#d4f1de; color:#1f6b43}
+    .b-Completed{background:#e5e7eb; color:#4a5568}
+    .b-Cancelled{background:#fde0e0; color:#a12a2a}
+   .b-Awaiting{background:#fff1d6; color:#8a5a0b}
+
+    /* progress tracker */
+    .track{display:flex; margin:20px 4px 14px}
+    .step{flex:1; text-align:center; position:relative; font-size:12px; color:var(--muted)}
+    .step::before{content:""; position:absolute; top:11px; left:-50%; width:100%; height:3px; background:var(--line); z-index:0}
+    .step:first-child::before{display:none}
+    .dot{position:relative; z-index:1; width:24px; height:24px; margin:0 auto 6px; border-radius:50%; background:#fff; border:3px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff}
+    .step.done .dot{background:var(--brown); border-color:var(--brown)}
+    .step.done::before{background:var(--brown)}
+    .step.now .dot{box-shadow:0 0 0 4px rgba(200,162,122,.45)}
+    .step.done, .step.now{color:var(--ink); font-weight:700}
+    .cancelled-msg{background:#fde8e8; color:#a12a2a; border:1px solid #f1c0c0; border-radius:10px; padding:10px 14px; margin:14px 0; font-size:14px}
+
+    .items{border-top:1px dashed var(--line); border-bottom:1px dashed var(--line); padding:6px 0; margin:10px 0}
+    .item{display:flex; justify-content:space-between; gap:12px; padding:8px 0}
+    .item + .item{border-top:1px solid var(--bg)}
+    .item small{display:block; color:var(--muted)}
+    .note{background:#fff7e6; border:1px solid #f3dca8; border-radius:8px; padding:8px 12px; font-size:14px; margin-bottom:10px}
+    .o-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+    .tag{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13px}
+    .total{font-family:'Bodoni Moda',Georgia,serif; font-size:24px}
+
+    .empty{text-align:center; background:var(--card); border:1px dashed var(--line); border-radius:16px; padding:48px 16px}
+    .empty big{display:block; font-size:48px; margin-bottom:6px}
+    .empty p{color:var(--muted); margin:6px 0 18px}
+
+    @media(max-width:560px){
+      .top{padding:12px 14px}
+      .hero h1{font-size:26px}
+      .step{font-size:11px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Jea's Brew &amp; Bites</a>
+  <div class="top-links">
+    <a class="link" href="menu.html">Menu</a>
+    <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <small>My account</small>
+      <h1 id="welcome">Hello!</h1>
+      <p>Thanks for ordering with us. Track your drinks here.</p>
+    </div>
+    <a class="btn btn-light" href="menu.html">☕ Order a drink</a>
+  </section>
+
+  <div class="section-title">
+    <h2>My Orders</h2>
+    <span id="count"></span>
+  </div>
+
+  <div id="myOrders"></div>
+</div>
+
+<script>
+// ---------- only customers can open this page ----------
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+if (!user || user.role !== "customer") {
+  window.location.href = "login.html";
+}
+
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const peso = n => "₱" + Number(n || 0).toLocaleString("en-PH");
+function load(key, fallback) {
+  try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : fallback; }
+  catch (e) { return fallback; }
+}
+
+document.getElementById("logoutBtn").onclick = function () {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+};
+
+const STEPS = [
+  { key: "Pending", label: "Order placed" },
+  { key: "Preparing", label: "Preparing" },
+  { key: "Ready", label: "Ready" },
+  { key: "Completed", label: "Completed" }
+];
+const STATUS_TEXT = {
+  Pending: "We got your order and will start soon.",
+  Preparing: "We're making your order now.",
+  Ready: "Your order is ready!",
+  Completed: "Thank you for ordering with us!",
+  Cancelled: "This order was cancelled."
+};
+
+  function trackHtml(status, o) {
+  if (status === "Awaiting payment") {
+    const sent = o.payment && o.payment.status === "Submitted";
+    return `<div class="cancelled-msg" style="background:#fff7e6;color:#8a5a0b;border-color:#f3dca8">${
+      sent ? "✔ Receipt received. We're confirming your payment."
+           : "⏳ Waiting for your payment."} <a href="checkout.html?order=${o.id}" style="font-weight:700;text-decoration:underline">${sent ? "View" : "Pay now"}</a></div>`;
+  }
+  if (status === "Cancelled") {
+    return `<div class="cancelled-msg">${STATUS_TEXT.Cancelled}</div>`;
+  }
+  const current = STEPS.findIndex(s => s.key === status);
+  return `<div class="track">` + STEPS.map((s, i) => {
+    const cls = i < current ? "done" : i === current ? "done now" : "";
+    return `<div class="step ${cls}"><div class="dot">${i <= current ? "✓" : ""}</div>${s.label}</div>`;
+  }).join("") + `</div>
+  <p class="o-sub" style="margin:0 0 6px">${STATUS_TEXT[status] || ""}</p>`;
+}
+
+function itemHtml(i) {
+  const qty = i.quantity || i.qty || 1;
+  const unit = i.unitPrice != null ? i.unitPrice : (i.price || 0);
+  const parts = [];
+  if (i.size) parts.push(esc(i.size));
+  if (i.addons && i.addons.length) parts.push("+ " + esc(i.addons.join(", ")));
+  return `<div class="item">
+      <div><b>${qty} × ${esc(i.name)}</b><small>${parts.join(" · ") || "No extras"}</small></div>
+      <div>${peso(unit * qty)}</div>
+    </div>`;
+}
+
+let lastSnapshot = "";
+
+function render() {
+  const mine = load("orders", []).filter(o => o.email === user.email);
+  const snapshot = JSON.stringify(mine);
+  if (snapshot === lastSnapshot) return;   // nothing changed
+  lastSnapshot = snapshot;
+
+  document.getElementById("count").textContent =
+    mine.length ? mine.length + (mine.length === 1 ? " order" : " orders") : "";
+
+  const box = document.getElementById("myOrders");
+
+  if (mine.length === 0) {
+    box.innerHTML = `<div class="empty">
+        <big>☕</big>
+        <h3>No orders yet</h3>
+        <p>Your orders will show up here once you place one.</p>
+        <a class="btn btn-brown" href="menu.html">Browse our menu</a>
+      </div>`;
+    return;
+  }
+
+  box.innerHTML = mine.slice().reverse().map((o, n) => {
+    const status = o.status || "Pending";
+    return `<article class="order">
+      <div class="o-head">
+        <div>
+          <h3>Order #${mine.length - n}</h3>
+          <div class="o-sub">${esc(o.date)}</div>
+        </div>
+        <span class="badge b-${status}">${status}</span>
+      </div>
+      ${trackHtml(status, o)}
+      <div class="items">${(o.items || []).map(itemHtml).join("")}</div>
+      ${o.note ? `<div class="note">📝 <b>Your note:</b> ${esc(o.note)}</div>` : ""}
+      <div class="o-foot">
+        ${o.type ? `<span class="tag">🛍 ${esc(o.type)}</span>` : "<span></span>"}
+        <div class="total">${peso(o.total)}</div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+if (user && user.role === "customer") {
+  document.getElementById("welcome").textContent = "Hello, " + user.name + "!";
+  render();
+  setInterval(render, 3000);   // refresh when the admin changes a status
+}
+</script>
+</body>
+</html>

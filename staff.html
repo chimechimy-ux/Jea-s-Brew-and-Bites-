@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff | Jea's Brew & Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f1e8; --card:#fffdfa; --ink:#2b1d14; --muted:#7a6656;
+      --brown:#6f4e37; --dark:#3b2417; --line:#e6d5c3; --accent:#c8a27a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Lato',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;margin:0}
+    button{font-family:inherit;cursor:pointer}
+
+    .top{background:var(--dark);color:#f7efe4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;position:sticky;top:0;z-index:20}
+    .brand{font-family:'Bodoni Moda',Georgia,serif;font-size:20px}
+    .brand small{display:block;font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+    .top-right{display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+    .top-right a{color:var(--accent);text-decoration:none}
+    .btn-logout{background:transparent;color:#f7efe4;border:1px solid var(--accent);border-radius:999px;padding:8px 16px}
+    .btn-logout:hover{background:var(--accent);color:var(--dark)}
+
+    .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .stat span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .stat b{display:block;font-family:'Bodoni Moda',Georgia,serif;font-size:30px;margin-top:4px}
+    .stat.pending b{color:#b7791f}
+    .stat.preparing b{color:#2b6cb0}
+    .stat.ready b{color:#2f855a}
+
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px}
+    .chip b{background:var(--bg);border-radius:999px;padding:1px 8px;margin-left:4px;font-size:12px}
+    .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+    .chip.on b{background:rgba(255,255,255,.2)}
+    .search{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:220px;font-family:inherit;font-size:14px}
+    .search:focus{outline:2px solid var(--accent)}
+
+    .order{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:18px;margin-bottom:14px}
+    .order.s-Pending{border-left-color:#d69e2e}
+    .order.s-Preparing{border-left-color:#3182ce}
+    .order.s-Ready{border-left-color:#38a169}
+    .order.s-Completed{border-left-color:#a0aec0}
+    .order.s-Cancelled{border-left-color:#e53e3e}
+    .o-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+    .o-head h3{font-size:20px}
+    .o-sub{font-size:13px;color:var(--muted)}
+    .badge{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .b-Pending{background:#fdf0d5;color:#8a5a0b}
+    .b-Preparing{background:#dbeafe;color:#1e4e8c}
+    .b-Ready{background:#d4f1de;color:#1f6b43}
+    .b-Completed{background:#e5e7eb;color:#4a5568}
+    .b-Cancelled{background:#fde0e0;color:#a12a2a}
+    .o-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .tag{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+    .items{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0;margin:10px 0}
+    .item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:16px}
+    .item + .item{border-top:1px solid var(--bg)}
+    .item small{display:block;color:var(--muted);font-size:14px}
+    .note{background:#fff7e6;border:1px solid #f3dca8;border-radius:8px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+    .o-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .total{font-family:'Bodoni Moda',Georgia,serif;font-size:24px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:none;border-radius:10px;padding:14px 22px;font-size:15px;font-weight:700}
+    .btn-main{background:var(--brown);color:#fff}
+    .btn-main:hover{background:var(--dark)}
+    .btn-soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+    .btn-soft:hover{border-color:var(--brown)}
+    .empty{text-align:center;color:var(--muted);padding:50px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+    .empty big{display:block;font-size:44px}
+
+    #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--dark);color:#fff;padding:14px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    #toast.new{background:#2f855a}
+
+    @media(max-width:760px){
+      .stats{grid-template-columns:1fr 1fr}
+      .search{width:100%}
+      .top{padding:12px 14px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Jea's Brew &amp; Bites <small>Staff</small></div>
+  <div class="top-right">
+    <span id="staffName"></span>
+   <a href="payments.html">💳 Payments</a>
+    <a id="backAdmin" href="admin.html" hidden>← Back to admin</a>
+    <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="search" type="search" placeholder="Search name or order number">
+  </div>
+
+  <div id="orders"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ---------- only staff (and the admin) can open this page ----------
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+const allowed = user && (user.role === "staff" || user.role === "admin");
+if (!allowed) {
+  window.location.href = "login.html";
+}
+
+const STATUSES = ["Pending", "Preparing", "Ready", "Completed", "Cancelled"];
+const ACTIVE = ["Pending", "Preparing", "Ready"];
+const NEXT = { Pending: "Preparing", Preparing: "Ready", Ready: "Completed" };
+const NEXT_LABEL = { Pending: "▶ Start preparing", Preparing: "✔ Mark as ready", Ready: "🎉 Mark completed" };
+
+function load(key, fallback) {
+  try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : fallback; }
+  catch (e) { return fallback; }
+}
+function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const peso = n => "₱" + Number(n || 0).toLocaleString("en-PH");
+
+function toast(message, isNew) {
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.className = "show" + (isNew ? " new" : "");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.className = ""), 3500);
+}
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.start(); osc.stop(ctx.currentTime + 0.5);
+  } catch (e) { /* sound is optional */ }
+}
+
+// ---------- top bar ----------
+if (allowed) {
+  document.getElementById("staffName").textContent = "Hi, " + user.name;
+  if (user.role === "admin") document.getElementById("backAdmin").hidden = false;
+}
+document.getElementById("logoutBtn").onclick = function () {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+};
+
+// ---------- orders ----------
+let filter = "Active";
+let query = "";
+
+function orderDate(o) { return o.id ? new Date(o.id) : new Date(o.date); }
+
+function renderStats(orders) {
+  const count = s => orders.filter(o => o.status === s).length;
+  const today = new Date().toDateString();
+  const doneToday = orders.filter(o => o.status === "Completed" && orderDate(o).toDateString() === today).length;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat pending"><span>Pending</span><b>${count("Pending")}</b></div>
+     <div class="stat preparing"><span>Preparing</span><b>${count("Preparing")}</b></div>
+     <div class="stat ready"><span>Ready</span><b>${count("Ready")}</b></div>
+     <div class="stat"><span>Done today</span><b>${doneToday}</b></div>`;
+}
+
+function renderChips(orders) {
+  const names = ["Active"].concat(STATUSES, ["All"]);
+  document.getElementById("chips").innerHTML = names.map(s => {
+    let n;
+    if (s === "All") n = orders.length;
+    else if (s === "Active") n = orders.filter(o => ACTIVE.includes(o.status)).length;
+    else n = orders.filter(o => o.status === s).length;
+    return `<button class="chip ${filter === s ? "on" : ""}" data-filter="${s}" type="button">${s} <b>${n}</b></button>`;
+  }).join("");
+}
+
+function itemHtml(i) {
+  const qty = i.quantity || i.qty || 1;
+  const unit = i.unitPrice != null ? i.unitPrice : (i.price || 0);
+  const parts = [];
+  if (i.size) parts.push(esc(i.size));
+  if (i.addons && i.addons.length) parts.push("+ " + esc(i.addons.join(", ")));
+  return `<div class="item">
+      <div><b>${qty} × ${esc(i.name)}</b><small>${parts.join(" · ") || "No extras"}</small></div>
+      <div>${peso(unit * qty)}</div>
+    </div>`;
+}
+
+function renderOrders() {
+  const all = load("orders", []);
+  renderStats(all);
+  renderChips(all);
+
+  const box = document.getElementById("orders");
+  const q = query.trim().toLowerCase();
+
+  const shown = all
+    .map((o, idx) => ({ o, idx }))
+    .filter(x => {
+      if (filter === "All") return true;
+      if (filter === "Active") return ACTIVE.includes(x.o.status || "Pending");
+      return x.o.status === filter;
+    })
+    .filter(x => !q ||
+      String(x.o.name || "").toLowerCase().includes(q) ||
+      String(x.o.email || "").toLowerCase().includes(q) ||
+      String(x.idx + 1) === q.replace("#", ""))
+    .reverse();
+
+  if (shown.length === 0) {
+    box.innerHTML = `<div class="empty"><big>☕</big>${all.length ? "No orders here right now." : "No orders yet. New orders will appear here."}</div>`;
+    return;
+  }
+
+  box.innerHTML = shown.map(({ o, idx }) => {
+    const status = o.status || "Pending";
+    const canAdvance = NEXT[status];
+    const canCancel = ACTIVE.includes(status);
+    return `<article class="order s-${status}">
+      <div class="o-head">
+        <div>
+          <h3>Order #${idx + 1} · ${esc(o.name)}</h3>
+          <div class="o-sub">${esc(o.date)}</div>
+        </div>
+        <span class="badge b-${status}">${status}</span>
+      </div>
+      <div class="o-tags">${o.type ? `<span class="tag">🛍 ${esc(o.type)}</span>` : ""}</div>
+      <div class="items">${(o.items || []).map(itemHtml).join("")}</div>
+      ${o.note ? `<div class="note">📝 <b>Note:</b> ${esc(o.note)}</div>` : ""}
+      <div class="o-foot">
+        <div class="total">${peso(o.total)}</div>
+        <div class="actions">
+          ${canAdvance ? `<button class="btn btn-main" data-act="next" data-i="${idx}" type="button">${NEXT_LABEL[status]}</button>` : ""}
+          ${canCancel ? `<button class="btn btn-soft" data-act="cancel" data-i="${idx}" type="button">Cancel order</button>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]");
+  if (!b) return;
+  filter = b.dataset.filter;
+  renderOrders();
+});
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value;
+  renderOrders();
+});
+
+document.getElementById("orders").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const orders = load("orders", []);
+  const i = Number(b.dataset.i);
+  const order = orders[i];
+  if (!order) return;
+
+  if (b.dataset.act === "next") {
+    order.status = NEXT[order.status || "Pending"];
+    toast("Order #" + (i + 1) + " is now " + order.status);
+  } else if (b.dataset.act === "cancel") {
+    if (!confirm("Cancel order #" + (i + 1) + "?")) return;
+    order.status = "Cancelled";
+    toast("Order #" + (i + 1) + " cancelled");
+  }
+  save("orders", orders);
+  knownCount = orders.length;
+  renderOrders();
+});
+
+// ---------- new order alert ----------
+let knownCount = load("orders", []).length;
+const baseTitle = document.title;
+
+function checkNewOrders() {
+  const orders = load("orders", []);
+  if (orders.length > knownCount) {
+    const latest = orders[orders.length - 1];
+    toast("🔔 New order from " + latest.name + " · " + peso(latest.total), true);
+    beep();
+    document.title = "🔔 New order! | Staff";
+    renderOrders();
+  } else if (orders.length !== knownCount) {
+    renderOrders();
+  }
+  knownCount = orders.length;
+}
+window.addEventListener("storage", checkNewOrders);
+setInterval(checkNewOrders, 4000);
+document.addEventListener("click", () => (document.title = baseTitle));
+
+if (allowed) renderOrders();
+</script>
+</body>
+</html>

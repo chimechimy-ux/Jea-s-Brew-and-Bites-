@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account | Jea's Brew &amp; Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f1e8; --card:#fffdfa; --ink:#2b1d14; --muted:#7a6656;
+      --brown:#6f4e37; --dark:#3b2417; --line:#e6d5c3; --accent:#c8a27a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:24px 16px; font-family:'Lato',Arial,sans-serif; color:var(--ink);
+
+    }
+    .card{width:100%; max-width:420px; background:var(--card); border-radius:20px; padding:36px 32px 28px; box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .brand{text-align:center; margin-bottom:22px}
+    .cup{width:60px; height:60px; margin:0 auto 12px; border-radius:50%; background:var(--bg); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:28px}
+    .brand h1{font-family:'Bodoni Moda',Georgia,serif; font-weight:600; font-size:28px; margin:0; color:var(--dark)}
+    .brand p{margin:6px 0 0; color:var(--muted); font-size:15px}
+    label{display:block; font-size:13px; font-weight:700; letter-spacing:.04em; margin:16px 0 6px; color:var(--dark)}
+    .field{position:relative}
+    input{width:100%; padding:13px 14px; font-size:15px; font-family:inherit; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); transition:border-color .2s, box-shadow .2s}
+    input:focus{outline:none; border-color:var(--brown); box-shadow:0 0 0 3px rgba(200,162,122,.35)}
+    .show{position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--brown); font-weight:700; font-size:13px; cursor:pointer; padding:8px}
+    .hint{font-size:12px; color:var(--muted); margin-top:6px}
+    .btn{width:100%; margin-top:22px; padding:14px; border:none; border-radius:12px; background:var(--brown); color:#fff; font-size:16px; font-weight:700; letter-spacing:.06em; cursor:pointer; transition:background .2s, transform .1s}
+    .btn:hover{background:var(--dark)}
+    .btn:active{transform:scale(.99)}
+    .message{display:none; margin-top:16px; padding:11px 14px; border-radius:10px; font-size:14px; text-align:center}
+    .message.error{display:block; background:#fde8e8; color:#a12a2a; border:1px solid #f1c0c0}
+    .message.ok{display:block; background:#e3f6ea; color:#1f6b43; border:1px solid #b8e3c8}
+    .links{margin-top:22px; text-align:center; font-size:14px; color:var(--muted)}
+    .links a{color:var(--brown); font-weight:700; text-decoration:none}
+    .links a:hover{text-decoration:underline}
+  </style>
+</head>
+  <style>
+    body{
+      background:
+        linear-gradient(rgba(25,15,10,.55), rgba(25,15,10,.7)),
+        url("images/kb.jpg") center / cover no-repeat fixed !important;
+      background-color:#2b1d14 !important;
+    }
+  </style>
+
+<body>
+
+<main class="card">
+  <div class="brand">
+    <div class="cup">☕</div>
+    <h1>Create Account</h1>
+    <p>Join Jea's Brew &amp; Bites!</p>
+  </div>
+
+  <form id="registerForm" novalidate>
+    <label for="name">FULL NAME</label>
+    <input type="text" id="name" placeholder="Juan Dela Cruz" autocomplete="name" required>
+
+    <label for="email">EMAIL</label>
+    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+
+    <label for="password">PASSWORD</label>
+    <div class="field">
+      <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password" required>
+      <button class="show" id="togglePw" type="button">Show</button>
+    </div>
+    <div class="hint">Use at least 6 characters.</div>
+
+    <button class="btn" type="submit">CREATE ACCOUNT</button>
+    <div class="message" id="message" role="alert"></div>
+  </form>
+
+  <div class="links">
+    Already have an account? <a href="login.html">Log in</a>
+  </div>
+</main>
+
+<script>
+const message = document.getElementById("message");
+const pw = document.getElementById("password");
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+document.getElementById("togglePw").addEventListener("click", function () {
+  const hidden = pw.type === "password";
+  pw.type = hidden ? "text" : "password";
+  this.textContent = hidden ? "Hide" : "Show";
+});
+
+document.getElementById("registerForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = pw.value;
+
+  if (!name || !email || !password) {
+    showMessage("Please fill in all the boxes.", "error");
+    return;
+  }
+  if (password.length < 6) {
+    showMessage("Your password needs at least 6 characters.", "error");
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  if (users.some(u => u.email === email)) {
+    showMessage("That email is already registered. Try logging in.", "error");
+    return;
+  }
+
+  users.push({ name: name, email: email, password: password, role: "customer" });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  showMessage("Account created! Taking you to log in...", "ok");
+  setTimeout(() => (window.location.href = "login.html"), 1200);
+  
+});
+</script>
+</body>
+</html>

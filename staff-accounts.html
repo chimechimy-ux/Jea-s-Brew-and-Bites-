@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff accounts | Jea's Brew & Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f1e8; --card:#fffdfa; --ink:#2b1d14; --muted:#7a6656;
+      --brown:#6f4e37; --dark:#3b2417; --line:#e6d5c3; --accent:#c8a27a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Lato',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;margin:0}
+    button{font-family:inherit;cursor:pointer}
+    .top{background:var(--dark);color:#f7efe4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px}
+    .brand{font-family:'Bodoni Moda',Georgia,serif;font-size:20px}
+    .brand small{display:block;font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+    .top-right{display:flex;align-items:center;gap:12px;font-size:14px}
+    .top-right a{color:var(--accent);text-decoration:none}
+    .btn-logout{background:transparent;color:#f7efe4;border:1px solid var(--accent);border-radius:999px;padding:8px 16px}
+    .btn-logout:hover{background:var(--accent);color:var(--dark)}
+    .wrap{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+    .panel h2{font-size:24px;margin-bottom:4px}
+    .panel > p{color:var(--muted);font-size:14px;margin:0 0 16px}
+    .staff-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+    .staff-row small{display:block;color:var(--muted)}
+    label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:12px 0 6px}
+    .inp{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:15px}
+    .inp:focus{outline:2px solid var(--accent)}
+    .btn{border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;margin-top:16px}
+    .btn-main{background:var(--brown);color:#fff}
+    .btn-main:hover{background:var(--dark)}
+    .btn-x{background:#fff;border:1px solid #efc3c3;color:#b83232;border-radius:10px;padding:9px 14px;font-size:13px}
+    .btn-x:hover{background:#fde0e0}
+    .empty{color:var(--muted);padding:10px 0}
+    #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--dark);color:#fff;padding:14px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:92vw}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Jea's Brew &amp; Bites <small>Admin</small></div>
+  <div class="top-right">
+    <a href="admin.html">← Back to admin</a>
+    <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <h2>Staff accounts</h2>
+    <p>Staff can see orders and update their status. They can't change prices, sizes, add-ons, or delete orders.</p>
+    <div id="staffList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Add a staff member</h2>
+    <p>Give them the email and password so they can log in on the Log in page.</p>
+    <form id="addForm" novalidate>
+      <label for="sName">NAME</label>
+      <input class="inp" id="sName" placeholder="e.g. Maria" autocomplete="off">
+      <label for="sEmail">EMAIL</label>
+      <input class="inp" id="sEmail" type="email" placeholder="maria@example.com" autocomplete="off">
+      <label for="sPass">PASSWORD (at least 6 characters)</label>
+      <input class="inp" id="sPass" type="text" placeholder="Choose a password" autocomplete="off">
+      <button class="btn btn-main" type="submit">Add staff</button>
+    </form>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ---------- only the admin can open this page ----------
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+if (!user || user.role !== "admin") {
+  window.location.href = "login.html";
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem("users") || "[]"); }
+  catch (e) { return []; }
+}
+function saveUsers(u) { localStorage.setItem("users", JSON.stringify(u)); }
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function toast(message) {
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.className = "show";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.className = ""), 3000);
+}
+
+document.getElementById("logoutBtn").onclick = function () {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+};
+
+function render() {
+  const staff = getUsers().filter(u => u.role === "staff");
+  const box = document.getElementById("staffList");
+  if (staff.length === 0) {
+    box.innerHTML = '<div class="empty">No staff accounts yet. Add one below.</div>';
+    return;
+  }
+  box.innerHTML = staff.map(s =>
+    `<div class="staff-row">
+       <div><b>${esc(s.name)}</b><small>${esc(s.email)}</small></div>
+       <button class="btn-x" data-email="${esc(s.email)}" type="button">Remove</button>
+     </div>`).join("");
+}
+
+document.getElementById("staffList").addEventListener("click", e => {
+  const b = e.target.closest("[data-email]");
+  if (!b) return;
+  const email = b.dataset.email;
+  if (!confirm("Remove the staff account " + email + "?")) return;
+  saveUsers(getUsers().filter(u => !(u.role === "staff" && u.email === email)));
+  render();
+  toast("Staff removed");
+});
+
+document.getElementById("addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("sName").value.trim();
+  const email = document.getElementById("sEmail").value.trim().toLowerCase();
+  const password = document.getElementById("sPass").value;
+
+  if (!name || !email || !password) { toast("Please fill in all the boxes."); return; }
+  if (password.length < 6) { toast("Password needs at least 6 characters."); return; }
+
+  const users = getUsers();
+  if (users.some(u => u.email === email)) { toast("That email is already used."); return; }
+
+  users.push({ name: name, email: email, password: password, role: "staff" });
+  saveUsers(users);
+  e.target.reset();
+  render();
+  toast("Staff added ✓");
+});
+
+if (user && user.role === "admin") render();
+</script>
+</body>
+</html>

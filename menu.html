@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Jea's Brew & Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">Jea's Brew <span>&</span> Bites</a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="index.html#about">About</a>
+      <a href="menu.html">Menu</a><a href="index.html#gallery">Gallery</a>
+      <a href="login.html">Log in</a>
+      <a class="contact-link" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="menu-page-hero">
+      <div class="menu-page-hero-content">
+        <p class="eyebrow">FRESHLY PREPARED FOR YOU</p>
+        <h1>Explore Our <em>Menu.</em></h1>
+        <p>Find your new favorite sip and bite.</p>
+      </div>
+    </section>
+    <section class="section-pad full-menu">
+      <div class="filter-row" role="group" aria-label="Filter menu items">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="Coffee" aria-pressed="false">Coffee</button>
+        <button class="filter-button" type="button" data-filter="Milktea" aria-pressed="false">Milktea</button>
+        <button class="filter-button" type="button" data-filter="Matcha" aria-pressed="false">Matcha</button>
+        <button class="filter-button" type="button" data-filter="Fruit Soda" aria-pressed="false">Fruit Soda</button>
+        <button class="filter-button" type="button" data-filter="bakes" aria-pressed="false">Pastries</button>
+      </div>
+      <div class="menu-grid menu-page-grid">
+        <article class="menu-card" data-category="Matcha"><img src="images/matcha latte.jpg" alt="Iced Matcha Latte"><div class="menu-card-info"><div><h3>Iced Matcha Latte</h3><p></p></div><strong>₱180</strong></div></article>
+        <article class="menu-card" data-category="Matcha"><img src="images/dirty matcha.jpg" alt="Iced Dirty Matcha"><div class="menu-card-info"><div><h3>Iced Dirty Matcha</h3><p></p></div><strong>₱200</strong></div></article>
+        <article class="menu-card" data-category="Matcha"><img src="images/seasalt.jpg" alt="Iced Sea Salt Matcha Latte"><div class="menu-card-info"><div><h3>Iced Sea Salt Matcha Latte</h3><p></p></div><strong>₱190</strong></div></article>
+
+        <article class="menu-card" data-category="Coffee"><img src="images/biscoff.jpg" alt="Iced Biscoff Latte"><div class="menu-card-info"><div><h3>Iced Biscoff Latte</h3><p></p></div><strong>₱180</strong></div></article>
+        <article class="menu-card" data-category="Coffee"><img src="images/caramel machiatto.jpg" alt="Iced Caramel Macchiato"><div class="menu-card-info"><div><h3>Iced Caramel Macchiato</h3><p></p></div><strong>₱140</strong></div></article>
+        <article class="menu-card" data-category="Coffee"><img src="images/caramel latte.jpg" alt="Iced Salted Caramel Latte"><div class="menu-card-info"><div><h3>Iced Salted Caramel Latte</h3><p></p></div><strong>₱140</strong></div></article>
+        <article class="menu-card" data-category="Coffee"><img src="images/mocha latte.jpg" alt="Iced Mocha Latte"><div class="menu-card-info"><div><h3>Iced Mocha Latte</h3><p></p></div><strong>₱150</strong></div></article>
+        <article class="menu-card" data-category="Coffee"><img src="images/spanish latte.jpg" alt="Iced Spanish Latte"><div class="menu-card-info"><div><h3>Iced Spanish Latte</h3><p></p></div><strong>₱120</strong></div></article>
+        <article class="menu-card" data-category="Milktea"><img src="images/hehe.jpg" alt="Matcha Milktea"><div class="menu-card-info"><div><h3>Matcha Milktea</h3><p></p></div><strong>₱130</strong></div></article>
+        <article class="menu-card" data-category="Milktea"><img src="images/yes.jpg" alt="Thai-ger Milktea"><div class="menu-card-info"><div><h3>Thai-ger Milktea</h3><p></p></div><strong>₱120</strong></div></article>
+        <article class="menu-card" data-category="Milktea"><img src="images/oo.jpg" alt="Taro Milktea"><div class="menu-card-info"><div><h3>Taro Milktea</h3><p></p></div><strong>₱120</strong></div></article>
+        <article class="menu-card" data-category="Milktea"><img src="images/cm.jpg" alt="Classic Milktea"><div class="menu-card-info"><div><h3>Classic Milktea</h3><p></p></div><strong>₱90</strong></div></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Jea's Brew<span>&</span>Bites</a>
+    <p>Good coffee, good company, good moments.</p>
+    <a href="index.html">Back to home ↑</a>
+    <small>© Jea's Brew & Bites.</small>
+  </footer>
+
+  <!-- when someone is logged in, "Log in" becomes "My account" -->
+  <script>
+  (function () {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem("loggedInUser") || "null"); } catch (e) {}
+    if (!user) return;
+
+    const dest = user.role === "admin" ? "admin.html" : user.role === "staff" ? "staff.html" : "customer.html";
+    const label = user.role === "admin" ? "Admin" : user.role === "staff" ? "Staff" : "My account";
+    
+    document.querySelectorAll('a[href="login.html"]').forEach(function (a) {
+      a.href = dest;
+      const t = Array.from(a.childNodes).find(function (n) { return n.nodeType === 3; });
+      if (t) t.textContent = label;
+    });
+  })();
+  </script>
+</body>
+</html>

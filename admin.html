@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Jea's Brew & Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f1e8; --card:#fffdfa; --ink:#2b1d14; --muted:#7a6656;
+      --brown:#6f4e37; --dark:#3b2417; --line:#e6d5c3; --accent:#c8a27a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Lato',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;margin:0}
+    button{font-family:inherit;cursor:pointer}
+
+    .top{background:var(--dark);color:#f7efe4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;position:sticky;top:0;z-index:20}
+    .brand{font-family:'Bodoni Moda',Georgia,serif;font-size:20px}
+    .brand small{display:block;font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+    .top-right{display:flex;align-items:center;gap:14px;font-size:14px}
+    .btn-logout{background:transparent;color:#f7efe4;border:1px solid var(--accent);border-radius:999px;padding:8px 16px}
+    .btn-logout:hover{background:var(--accent);color:var(--dark)}
+
+    .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
+    .tabs{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto}
+    .tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 20px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none}
+    .tab.on{background:var(--brown);border-color:var(--brown);color:#fff}
+    .page{display:none}
+    .page.on{display:block}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .stat span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .stat b{display:block;font-family:'Bodoni Moda',Georgia,serif;font-size:30px;margin-top:4px}
+    .stat.pending b{color:#b7791f}
+    .stat.preparing b{color:#2b6cb0}
+    .stat.ready b{color:#2f855a}
+
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px}
+    .chip b{background:var(--bg);border-radius:999px;padding:1px 8px;margin-left:4px;font-size:12px}
+    .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+    .chip.on b{background:rgba(255,255,255,.2)}
+    .search{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:220px;font-family:inherit;font-size:14px}
+
+    .order{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:18px;margin-bottom:14px}
+    .order.s-Pending{border-left-color:#d69e2e}
+    .order.s-Preparing{border-left-color:#3182ce}
+    .order.s-Ready{border-left-color:#38a169}
+    .order.s-Completed{border-left-color:#a0aec0}
+    .order.s-Cancelled{border-left-color:#e53e3e}
+    .o-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+    .o-head h3{font-size:20px}
+    .o-sub{font-size:13px;color:var(--muted)}
+    .badge{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .b-Pending{background:#fdf0d5;color:#8a5a0b}
+    .b-Preparing{background:#dbeafe;color:#1e4e8c}
+    .b-Ready{background:#d4f1de;color:#1f6b43}
+    .b-Completed{background:#e5e7eb;color:#4a5568}
+    .b-Cancelled{background:#fde0e0;color:#a12a2a}
+    .o-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .tag{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+    .items{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0;margin:10px 0}
+    .item{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
+    .item + .item{border-top:1px solid var(--bg)}
+    .item small{display:block;color:var(--muted)}
+    .note{background:#fff7e6;border:1px solid #f3dca8;border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}
+    .o-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .total{font-family:'Bodoni Moda',Georgia,serif;font-size:24px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:none;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700}
+    .btn-main{background:var(--brown);color:#fff}
+    .btn-main:hover{background:var(--dark)}
+    .btn-soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+    .btn-soft:hover{border-color:var(--brown)}
+    .btn-danger{background:#fff;color:#b83232;border:1px solid #efc3c3}
+    .btn-danger:hover{background:#fde0e0}
+    .empty{text-align:center;color:var(--muted);padding:50px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+    .empty big{display:block;font-size:44px}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .panel h2{font-size:22px;margin-bottom:4px}
+    .panel > p{color:var(--muted);font-size:14px;margin:0 0 14px}
+    .opt-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .inp{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:14px}
+    .inp:focus,.search:focus{outline:2px solid var(--accent)}
+    .money{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+    .money .inp{width:84px;flex:none}
+    .btn-x{background:#fff;border:1px solid #efc3c3;color:#b83232;border-radius:10px;padding:9px 12px;font-size:13px}
+    .btn-x:hover{background:#fde0e0}
+    .add-row{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+
+    #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--dark);color:#fff;padding:14px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    #toast.new{background:#2f855a}
+
+    @media(max-width:760px){
+      .stats{grid-template-columns:1fr 1fr}
+      .grid2{grid-template-columns:1fr}
+      .search{width:100%}
+      .top{padding:12px 14px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Jea's Brew &amp; Bites <small>Admin</small></div>
+  <div class="top-right">
+    <span id="adminName"></span>
+    <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab on" data-tab="orders" type="button">📋 Orders</button>
+    <button class="tab" data-tab="menu" type="button">⚙️ Sizes &amp; Add-ons</button>
+    <a class="tab" href="staff-accounts.html">👥 Staff accounts</a>
+        <a class="tab" href="payments.html">💳 Payments</a>
+  </div>
+
+  <!-- ===== ORDERS PAGE ===== -->
+  <section class="page on" id="page-orders">
+    <div class="stats" id="stats"></div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <input class="search" id="search" type="search" placeholder="Search name or order number">
+    </div>
+
+    <div id="orders"></div>
+  </section>
+
+  <!-- ===== SIZES & ADD-ONS PAGE ===== -->
+  <section class="page" id="page-menu">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Sizes</h2>
+        <p>The price on the menu card is for the <b>first size</b>. Other sizes add the extra amount.</p>
+        <div id="sizeList"></div>
+        <div class="add-row">
+          <input class="inp" id="newSizeName" placeholder="New size (e.g. Venti)">
+          <div class="money"><span>+₱</span><input class="inp" id="newSizeExtra" type="number" min="0" placeholder="0"></div>
+          <button class="btn btn-main" id="addSize" type="button">Add</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Add-ons</h2>
+        <p>Extras customers can pick for their drink.</p>
+        <div id="addonList"></div>
+        <div class="add-row">
+          <input class="inp" id="newAddonName" placeholder="New add-on (e.g. Oat Milk)">
+          <div class="money"><span>₱</span><input class="inp" id="newAddonPrice" type="number" min="0" placeholder="0"></div>
+          <button class="btn btn-main" id="addAddon" type="button">Add</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ---------- only the admin can open this page ----------
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+if (user && user.role === "staff") {
+  window.location.href = "staff.html";
+} else if (!user || user.role !== "admin") {
+  window.location.href = "login.html";
+}
+
+// ---------- helpers ----------
+const DEFAULT_SIZES = [
+  { name: "Small", extra: 0 }, { name: "Medium", extra: 20 }, { name: "Large", extra: 40 }
+];
+const DEFAULT_ADDONS = [
+  { name: "Extra Espresso", price: 25 }, { name: "Coffee Jelly", price: 15 },
+  { name: "Whipped Cream", price: 20 }, { name: "Biscoff Drizzle", price: 25 }
+];
+const STATUSES = ["Pending", "Preparing", "Ready", "Completed", "Cancelled"];
+const NEXT = { Pending: "Preparing", Preparing: "Ready", Ready: "Completed" };
+const NEXT_LABEL = { Pending: "▶ Start preparing", Preparing: "✔ Mark as ready", Ready: "🎉 Mark completed" };
+
+function load(key, fallback) {
+  try {
+    const s = localStorage.getItem(key);
+    return s ? JSON.parse(s) : fallback;
+  } catch (e) { return fallback; }
+}
+function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const peso = n => "₱" + Number(n || 0).toLocaleString("en-PH");
+
+function toast(message, isNew) {
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.className = "show" + (isNew ? " new" : "");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.className = ""), 3500);
+}
+
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.start(); osc.stop(ctx.currentTime + 0.5);
+  } catch (e) { /* sound is optional */ }
+}
+
+// ---------- top bar + tabs ----------
+document.getElementById("adminName").textContent = "Hi, " + (user ? user.name : "");
+document.getElementById("logoutBtn").onclick = function () {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+};
+
+document.querySelectorAll(".tab[data-tab]").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("on"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("on"));
+    tab.classList.add("on");
+    document.getElementById("page-" + tab.dataset.tab).classList.add("on");
+  };
+});
+
+// ====================== ORDERS ======================
+let filter = "All";
+let query = "";
+let knownCount = load("orders", []).length;
+
+function orderDate(o) { return o.id ? new Date(o.id) : new Date(o.date); }
+
+function renderStats(orders) {
+  const count = s => orders.filter(o => o.status === s).length;
+  const today = new Date().toDateString();
+  const sales = orders
+    .filter(o => o.status !== "Cancelled" && orderDate(o).toDateString() === today)
+    .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+  document.getElementById("stats").innerHTML =
+    `<div class="stat pending"><span>Pending</span><b>${count("Pending")}</b></div>
+     <div class="stat preparing"><span>Preparing</span><b>${count("Preparing")}</b></div>
+     <div class="stat ready"><span>Ready</span><b>${count("Ready")}</b></div>
+     <div class="stat"><span>Today's sales</span><b>${peso(sales)}</b></div>`;
+}
+
+function renderChips(orders) {
+  const all = ["All"].concat(STATUSES);
+  document.getElementById("chips").innerHTML = all.map(s => {
+    const n = s === "All" ? orders.length : orders.filter(o => o.status === s).length;
+    return `<button class="chip ${filter === s ? "on" : ""}" data-filter="${s}" type="button">${s} <b>${n}</b></button>`;
+  }).join("");
+}
+
+function itemHtml(i) {
+  const qty = i.quantity || i.qty || 1;
+  const unit = i.unitPrice != null ? i.unitPrice : (i.price || 0);
+  const parts = [];
+  if (i.size) parts.push(esc(i.size));
+  if (i.addons && i.addons.length) parts.push("+ " + esc(i.addons.join(", ")));
+  return `<div class="item">
+      <div><b>${qty} × ${esc(i.name)}</b><small>${parts.join(" · ") || "No extras"}</small></div>
+      <div>${peso(unit * qty)}</div>
+    </div>`;
+}
+
+function renderOrders() {
+  const all = load("orders", []);
+  renderStats(all);
+  renderChips(all);
+
+  const box = document.getElementById("orders");
+  const q = query.trim().toLowerCase();
+
+  const shown = all
+    .map((o, idx) => ({ o, idx }))
+    .filter(x => filter === "All" || x.o.status === filter)
+    .filter(x => !q ||
+      String(x.o.name || "").toLowerCase().includes(q) ||
+      String(x.o.email || "").toLowerCase().includes(q) ||
+      String(x.idx + 1) === q.replace("#", ""))
+    .reverse();
+
+  if (shown.length === 0) {
+    box.innerHTML = `<div class="empty"><big>☕</big>${all.length ? "No orders match this filter." : "No orders yet. New orders will appear here."}</div>`;
+    return;
+  }
+
+  box.innerHTML = shown.map(({ o, idx }) => {
+    const status = o.status || "Pending";
+    const canAdvance = NEXT[status];
+    const canCancel = status !== "Completed" && status !== "Cancelled";
+    return `<article class="order s-${status}">
+      <div class="o-head">
+        <div>
+          <h3>Order #${idx + 1} · ${esc(o.name)}</h3>
+          <div class="o-sub">${esc(o.email)} · ${esc(o.date)}</div>
+        </div>
+        <span class="badge b-${status}">${status}</span>
+      </div>
+      <div class="o-tags">
+        ${o.type ? `<span class="tag">🛍 ${esc(o.type)}</span>` : ""}
+      </div>
+      <div class="items">${(o.items || []).map(itemHtml).join("")}</div>
+      ${o.note ? `<div class="note">📝 <b>Note:</b> ${esc(o.note)}</div>` : ""}
+      <div class="o-foot">
+        <div class="total">${peso(o.total)}</div>
+        <div class="actions">
+          ${canAdvance ? `<button class="btn btn-main" data-act="next" data-i="${idx}" type="button">${NEXT_LABEL[status]}</button>` : ""}
+          ${status === "Cancelled" ? `<button class="btn btn-soft" data-act="reopen" data-i="${idx}" type="button">↩ Reopen</button>` : ""}
+          ${canCancel ? `<button class="btn btn-soft" data-act="cancel" data-i="${idx}" type="button">Cancel order</button>` : ""}
+          <button class="btn btn-danger" data-act="delete" data-i="${idx}" type="button">Delete</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]");
+  if (!b) return;
+  filter = b.dataset.filter;
+  renderOrders();
+});
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value;
+  renderOrders();
+});
+
+document.getElementById("orders").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const orders = load("orders", []);
+  const i = Number(b.dataset.i);
+  const order = orders[i];
+  if (!order) return;
+
+  if (b.dataset.act === "next") {
+    order.status = NEXT[order.status || "Pending"];
+    toast("Order #" + (i + 1) + " is now " + order.status);
+  } else if (b.dataset.act === "cancel") {
+    if (!confirm("Cancel order #" + (i + 1) + "?")) return;
+    order.status = "Cancelled";
+    toast("Order #" + (i + 1) + " cancelled");
+  } else if (b.dataset.act === "reopen") {
+    order.status = "Pending";
+    toast("Order #" + (i + 1) + " reopened");
+  } else if (b.dataset.act === "delete") {
+    if (!confirm("Delete order #" + (i + 1) + " for good?")) return;
+    orders.splice(i, 1);
+    toast("Order deleted");
+  }
+  save("orders", orders);
+  knownCount = orders.length;
+  renderOrders();
+});
+
+// ====================== SIZES & ADD-ONS ======================
+function renderSizes() {
+  const sizes = load("sizes", DEFAULT_SIZES);
+  document.getElementById("sizeList").innerHTML = sizes.map((s, i) =>
+    `<div class="opt-row">
+       <input class="inp" data-kind="size-name" data-i="${i}" value="${esc(s.name)}" aria-label="Size name">
+       <div class="money"><span>+₱</span><input class="inp" type="number" min="0" data-kind="size-extra" data-i="${i}" value="${Number(s.extra) || 0}" aria-label="Extra price"></div>
+       <button class="btn-x" data-act="del-size" data-i="${i}" type="button">Remove</button>
+     </div>`).join("");
+}
+
+function renderAddons() {
+  const addons = load("addons", DEFAULT_ADDONS);
+  document.getElementById("addonList").innerHTML = addons.length
+    ? addons.map((a, i) =>
+      `<div class="opt-row">
+         <input class="inp" data-kind="addon-name" data-i="${i}" value="${esc(a.name)}" aria-label="Add-on name">
+         <div class="money"><span>₱</span><input class="inp" type="number" min="0" data-kind="addon-price" data-i="${i}" value="${Number(a.price) || 0}" aria-label="Price"></div>
+         <button class="btn-x" data-act="del-addon" data-i="${i}" type="button">Remove</button>
+       </div>`).join("")
+    : "<p>No add-ons yet. Add one below.</p>";
+}
+
+document.getElementById("page-menu").addEventListener("change", e => {
+  const kind = e.target.dataset.kind;
+  if (!kind) return;
+  const i = Number(e.target.dataset.i);
+
+  if (kind.startsWith("size")) {
+    const sizes = load("sizes", DEFAULT_SIZES);
+    if (kind === "size-name") sizes[i].name = e.target.value.trim() || sizes[i].name;
+    if (kind === "size-extra") sizes[i].extra = Math.max(0, Number(e.target.value) || 0);
+    save("sizes", sizes);
+    renderSizes();
+  } else {
+    const addons = load("addons", DEFAULT_ADDONS);
+    if (kind === "addon-name") addons[i].name = e.target.value.trim() || addons[i].name;
+    if (kind === "addon-price") addons[i].price = Math.max(0, Number(e.target.value) || 0);
+    save("addons", addons);
+    renderAddons();
+  }
+  toast("Saved ✓");
+});
+
+document.getElementById("page-menu").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const i = Number(b.dataset.i);
+
+  if (b.dataset.act === "del-size") {
+    const sizes = load("sizes", DEFAULT_SIZES);
+    if (sizes.length === 1) { toast("Keep at least one size."); return; }
+    if (!confirm('Remove size "' + sizes[i].name + '"?')) return;
+    sizes.splice(i, 1);
+    save("sizes", sizes);
+    renderSizes();
+    toast("Size removed");
+  }
+  if (b.dataset.act === "del-addon") {
+    const addons = load("addons", DEFAULT_ADDONS);
+    if (!confirm('Remove add-on "' + addons[i].name + '"?')) return;
+    addons.splice(i, 1);
+    save("addons", addons);
+    renderAddons();
+    toast("Add-on removed");
+  }
+});
+
+document.getElementById("addSize").onclick = function () {
+  const name = document.getElementById("newSizeName").value.trim();
+  const extra = Math.max(0, Number(document.getElementById("newSizeExtra").value) || 0);
+  if (!name) { toast("Type a size name first."); return; }
+  const sizes = load("sizes", DEFAULT_SIZES);
+  sizes.push({ name, extra });
+  save("sizes", sizes);
+  document.getElementById("newSizeName").value = "";
+  document.getElementById("newSizeExtra").value = "";
+  renderSizes();
+  toast("Size added ✓");
+};
+
+document.getElementById("addAddon").onclick = function () {
+  const name = document.getElementById("newAddonName").value.trim();
+  const price = Math.max(0, Number(document.getElementById("newAddonPrice").value) || 0);
+  if (!name) { toast("Type an add-on name first."); return; }
+  const addons = load("addons", DEFAULT_ADDONS);
+  addons.push({ name, price });
+  save("addons", addons);
+  document.getElementById("newAddonName").value = "";
+  document.getElementById("newAddonPrice").value = "";
+  renderAddons();
+  toast("Add-on added ✓");
+};
+
+// ====================== NEW ORDER ALERT ======================
+const baseTitle = document.title;
+
+function checkNewOrders() {
+  const orders = load("orders", []);
+  if (orders.length > knownCount) {
+    const latest = orders[orders.length - 1];
+    toast("🔔 New order from " + latest.name + " · " + peso(latest.total), true);
+    beep();
+    document.title = "🔔 New order! | Admin";
+    renderOrders();
+  } else if (orders.length !== knownCount) {
+    renderOrders();
+  }
+  knownCount = orders.length;
+}
+window.addEventListener("storage", checkNewOrders);
+setInterval(checkNewOrders, 4000);
+document.addEventListener("click", () => (document.title = baseTitle));
+
+// ---------- start ----------
+if (user && user.role === "admin") {
+  renderOrders();
+  renderSizes();
+  renderAddons();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jea's Brew & Bites offers thoughtfully brewed coffee, fresh bakes, and a warm place to pause.">
+  <title>Jea's Brew & Bites| Coffee & Good Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <dialog class="site-intro" id="siteIntro" aria-labelledby="introName">
+    <button class="intro-enter" id="enterSite" type="button" aria-label="Enter Jea's Brew &amp; Bites" autofocus>
+      <span class="intro-card">
+        <span class="intro-kicker">WELCOME TO</span>
+        <span class="intro-name" id="introName">Jea's Brew<br><span>&amp; Bites</span></span>
+        <span class="intro-prompt">Click anywhere to enter</span>
+      </span>
+    </button>
+  </dialog>
+  <header class="navbar" id="top">
+    <a class="logo" href="https://www.facebook.com/profile.php?id=61593657718795" aria-label="Visit Jea's Brew & Bites on Facebook">Jea's Brew <span>& </span>Bites</a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="login.html">Log in</a>
+      <a class="contact-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <section class="hero parallax" aria-label="Coffee shop introduction">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A GOOD PLACE FOR SLOW EVENINGS</p>
+        <h1>Brewed for<br><em>every soul</em></h1>
+        <div class="hero-actions" aria-label="Explore the site">
+          <a class="hero-action" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
+          <a class="hero-action" href="login.html">Log in <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-video">
+        <video autoplay muted playsinline preload="metadata" aria-label="Jea's Brew &amp; Bites video">
+          <source src="videoo/HEHE.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+      </div>
+
+      <div class="about-text">
+        <p class="eyebrow eyebrow-dark">ABOUT US</p>
+        <h2>A little corner for<br><em>good hangouts</em></h2>
+        <p>Jea's Brew &amp; Bites started with a simple idea: make every cup with care and give people a cozy place to slow down. From grinding the beans to the final pour, each drink is prepared by hand, right in front of you.</p>
+        <p>Along with our espresso drinks, matcha, milk teas, and fruit sodas, we bake fresh pastries to go with them. Whether you're here for a quick pick-up or a long afternoon, there's always a seat for you.</p>
+        <ul class="about-points">
+          <li><strong>Handcrafted</strong><span>Every drink made to order</span></li>
+          <li><strong>Fresh daily</strong><span>Pastries and bakes</span></li>
+          <li><strong>Open daily</strong><span>3:00 PM – 2:00 AM</span></li>
+        </ul>
+        <a class="button button-dark" href="menu.html">See the menu <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="parallax quote-band">       
+      <div class="quote-overlay"></div>
+      <blockquote>“Take your time.<br>Enjoy little moments”</blockquote>
+      <p>YOUR COZY CORNER IN SAN BARTOLOME</p>
+    </section>
+
+    <section class="discovery-section section-pad" id="find-your-sip">
+      <div class="section-heading discovery-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">A LITTLE HELP CHOOSING</p>
+          <h2>Find your<br><em>kind of comfort</em></h2>
+        </div>
+        <p class="section-side-copy">Pick the mood you're in, and we'll find a sip to match.</p>
+      </div>
+      <div class="discovery-layout">
+        <div class="mood-finder">
+          <p class="mood-prompt">What sounds good right now?</p>
+          <div class="mood-options" role="group" aria-label="Choose a drink mood">
+            <button class="mood-button is-active" type="button" data-drink="Iced Biscoff Latte" data-note="Sweet, creamy, and made for a cozy little treat." data-price="180" aria-pressed="true">
+              <span>Cozy &amp; sweet</span>
+              <small>For a sweet treat</small>
+            </button>
+            <button class="mood-button" type="button" data-drink="Iced Mocha Latte" data-note="A rich chocolate-and-coffee pick for when you want something bold." data-price="150" aria-pressed="false">
+              <span>Bold &amp; rich</span>
+              <small>For a deeper coffee mood</small>
+            </button>
+            <button class="mood-button" type="button" data-drink="Iced Matcha Latte" data-note="Smooth, earthy matcha for a mellow change of pace." data-price="180" aria-pressed="false">
+              <span>Fresh &amp; mellow</span>
+              <small>For a softer, tea-forward sip</small>
+            </button>
+          </div>
+          <div class="mood-result" aria-live="polite">
+            <p class="eyebrow eyebrow-dark">YOUR MOOD MATCH</p>
+            <h3 id="moodDrink">Iced Biscoff Latte</h3>
+            <p id="moodNote">Sweet, creamy, and made for a cozy little treat.</p>
+            <button class="button button-dark" id="moodAddToCart" type="button">Add to your basket <span aria-hidden="true">🛒＋</span></button>
+          </div>
+        </div>
+        <article class="featured-drink">
+          <div class="featured-image">
+            <img src="images/spanish latte.jpg" alt="Iced Spanish Latte" loading="lazy">
+            <div class="brew-stamp" aria-label="Brewed with care">
+              <span class="brew-stamp-bean" aria-hidden="true"></span>
+              <span>BREWED<br>WITH CARE</span>
+            </div>
+            <div class="featured-copy">
+              <p class="eyebrow">THE FEATURED SIP</p>
+              <div class="featured-title">
+                <h3>Iced Spanish Latte</h3>
+                <strong>₱120</strong>
+              </div>
+              <p>A smooth espresso-and-milk favorite with a gently sweet finish.</p>
+              <a href="menu.html">Find it on the menu <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">A GLIMPSE INSIDE</p>
+          <h2>Made from<br><em>humble beginnings</em></h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-tall gallery-shop"><img src="images/942446504_1004277565595726_1640035216695621863_n.jpg" alt="Outdoor cafe seating under string lights at night" loading="lazy"><figcaption>Our cozy space</figcaption></figure>
+        <figure class="gallery-food"><img src="images/937222421_1004531172251556_7219827899322127830_n.jpg" alt="Loaded fries served with cold drinks" loading="lazy"><figcaption>Made fresh for you</figcaption></figure>
+        <figure class="gallery-bakes"><img src="images/939752121_1193496576463769_5830977830606066390_n.jpg" alt="Freshly baked chocolate chip cookies" loading="lazy"><figcaption>Freshly baked</figcaption></figure>
+        <figure class="gallery-drinks"><img src="images/942203422_2093126341327586_4535089005209128125_n.jpg" alt="Several cafe drinks together on a table" loading="lazy"><figcaption>Share a moment</figcaption></figure>
+        <figure class="gallery-brand"><img src="images/940603739_1128835016817518_677279474430226476_n.jpg" alt="Jea's Brew &amp; Bites menu, coffee, and a pastry" loading="lazy"><figcaption>Your daily cup</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="contact-section parallax" id="contact">
+      <div class="contact-overlay"></div>
+      <div class="contact-content">
+        <p class="eyebrow">WE'D LOVE TO HAVE YOU HERE</p>
+        <h2>Your table<br>is <em>waiting</em></h2>
+        <p>Drop by, seize every moment, and make it count.</p>
+        <div class="contact-details">
+          <p><strong>Find us</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Block%201%2C%20Lot%2016%20Katipunan%20Avenue%2C%20Brgy.%20San%20Bartolome%2C%20Quezon%20City%2C%20Philippines%201116" target="_blank" rel="noopener">Block 1, Lot 16 Katipunan Avenue, Brgy. San Bartolome, Quezon City, Philippines, 1116 📍</a></p>
+          <p><strong>Opening hours</strong><br>Tuesday–Sunday · 3:00 PM–2:00 AM</p>
+          <p><strong>Say hello</strong><br><a href="tel:+639949928393">+(63)9949928393</a> · <a href="mailto:jea%27sbrewandbite@gmail.com">jea'sbrewandbite@gmail.com</a></p>
+        </div>
+                <div class="contact-buttons">
+          <a class="button button-light" href="mailto:jea%27sbrewandbite@gmail.com">Send us a message <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Block%201%2C%20Lot%2016%20Katipunan%20Avenue%2C%20Brgy.%20San%20Bartolome%2C%20Quezon%20City%2C%20Philippines%201116" target="_blank" rel="noopener">📍 Get directions <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">Jea's Brew<span> &</span> Bites</a>
+    <p>Good coffee makes for good moments.</p>
+    <a href="#top">Back to top ↑</a>
+    <small>© <span id="year"></span>Jea's Brew & Bites. All rights reserved.</small>
+  </footer>
+
+  <!-- when someone is logged in, "Log in" becomes "My account" -->
+  <script>
+  (function () {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem("loggedInUser") || "null"); } catch (e) {}
+    if (!user) return;
+    
+    const dest = user.role === "admin" ? "admin.html" : user.role === "staff" ? "staff.html" : "customer.html";
+    const label = user.role === "admin" ? "Admin" : user.role === "staff" ? "Staff" : "My account";
+    
+    document.querySelectorAll('a[href="login.html"]').forEach(function (a) {
+      a.href = dest;
+      const t = Array.from(a.childNodes).find(function (n) { return n.nodeType === 3; });
+      if (t) t.textContent = label + " ";
+    });
+  })();
+  </script>
+</body>
+</html>
