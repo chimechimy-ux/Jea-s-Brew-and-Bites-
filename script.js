@@ -1,11 +1,3 @@
-const SUPABASE_URL = "https://njokjetyvazyyrgfmxbc.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_e0U8Wg_KjZ6t4AXdDSrSXA_kirNcKIR";
-
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
 const siteIntro = document.querySelector("#siteIntro");
 const enterSite = document.querySelector("#enterSite");
 
